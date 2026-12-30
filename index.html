@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="vi" translate="no"><head><meta charset="utf-8"><meta name="google" content="notranslate"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0a7a68">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Quán Nước">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><title>Quán Nước Live</title>
+<style>@font-face{font-family:Lobster;src:url(BienQuan.ttf)}@font-face{font-family:'Baloo 2';src:url(Baloo2.ttf);font-weight:400 800}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;height:100%;background:#0a7a68;overflow:hidden;overscroll-behavior:none;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+canvas{position:absolute;inset:0;margin:auto;width:min(100vw,56.25vh);height:auto;display:block}
+#bang{position:fixed;inset:0;overflow:auto;background:#e6f5ef;color:#0c3d37;font:17px/1.4 'Baloo 2',sans-serif;padding:max(18px,env(safe-area-inset-top)) 18px 40px;touch-action:pan-y}#bang[hidden]{display:none}
+h1{font:400 36px Lobster,'Baloo 2';color:#0a7a68;margin:0 0 4px}h2{font-size:19px;color:#0a7a68;margin:22px 0 6px}p{margin:4px 0 10px}small{color:#3f6b62;font-size:15px}a{color:#0a6a9a}
+label.o{display:block;font-weight:600;margin:12px 0 4px}input[type=text],input[type=password],input[type=number],select{width:100%;font:17px 'Baloo 2',sans-serif;padding:11px 12px;border:1px solid #9fd0c1;border-radius:10px;background:#fff;color:#0c3d37;user-select:text;-webkit-user-select:text}
+label.h{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:46px;border-bottom:1px solid #cfe9df}label.h input[type=number]{width:100px}label.h input[type=text]{width:55%}label.h input[type=checkbox]{width:26px;height:26px;accent-color:#0a7a68}label.h input[type=range]{width:50%;accent-color:#0a7a68}label.h select{width:58%}
+button{font:700 17px 'Baloo 2',sans-serif;padding:12px 16px;min-height:48px;border:1px solid #9fd0c1;border-radius:12px;background:#fff;color:#0c3d37;margin:4px 4px 4px 0}button.go{width:100%;background:#ffe45c;border:0;color:#07443b;font-size:22px;padding:15px}button.on{background:#0a7a68;color:#fff}
+#tt{padding:12px 14px;border-radius:12px;background:#fff;margin:12px 0;font-weight:600}#tt.ok{background:#c9f2dc}#tt.no{background:#ffe0d6;color:#8c2413}
+details{margin-top:14px;background:#fff;border-radius:12px;padding:10px 14px}summary{font-weight:700;font-size:18px;color:#0a7a68;min-height:32px}#log{height:170px;overflow:auto;font-size:14px}canvas{width:min(100vw,56.25dvh);touch-action:none}
+#bang{background:#fff9ed;padding-bottom:calc(40px + env(safe-area-inset-bottom));padding-inline:max(16px,calc((100vw - 510px)/2))}
+h1{display:flex;align-items:center;gap:12px;font-size:31px}h1 img{border-radius:16px}
+details,#tt{border:1px solid #d9e6db}button{cursor:pointer}button:disabled{opacity:.5}
+#demo{background:#066654;color:white;width:100%}#kt,#loa{font-size:15px;padding:10px 8px}
+summary{padding:4px}input,select{min-width:0}#tt{font-size:15px}
+</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<div id="bang"><h1><img width="55" height="55" src="icon.png" alt="">Quán Nước Live</h1><p>Chạy thử không cần tài khoản. Để nhận tương tác LIVE, điền hai ô bên dưới. <a href="HUONG-DAN.pdf" target="_blank" rel="noopener">Xem hướng dẫn</a></p>
+<label class="o" for="ten">Tên TikTok của kênh live (không cần @)</label><input id="ten" type="text" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" placeholder="vidu: quannuoccotham">
+<label class="o" for="ma">Mã Euler Stream (API key)</label><input id="ma" type="password" autocomplete="off" placeholder="Dán mã vào đây"><small>Lấy miễn phí ở <a href="https://www.eulerstream.com/dashboard" target="_blank" rel="noopener">eulerstream.com</a>. Máy sẽ nhớ mã và dùng mã để kết nối với Euler Stream.</small>
+<div id="tt" role="status">Đang tải hình ảnh…</div>
+<button class="go" id="vao" disabled>VÀO QUÁN</button><button id="demo" disabled>Chạy thử với 8 khách</button><button id="kt">Kiểm tra kết nối</button><button id="loa">Thử âm thanh</button>
+<p><small>Đang ở trong quán muốn mở lại bảng này: nhấn giữ 2 giây vào bảng hiệu trên cùng. Lúc đang live thì người xem cũng thấy bảng này.</small></p>
+<details><summary>Chạy thử khi chưa live</summary><div id="ao"><button data-b="0">Tắt khách ảo</button><button data-b="8">8 khách ảo</button><button data-b="25">25 khách ảo</button></div><button data-q="1">Tặng 1 xu</button><button data-q="5">Bắn tim · 5 xu</button><button data-q="30">Tặng 30 xu</button><button data-q="199">Tặng 199 xu</button><button data-q="500">Tặng 500 xu</button></details>
+<details><summary>Gọi sự kiện</summary><button id="quiz">Đố vui ngay</button><button data-ev="rat">Ong bâu nước</button><button data-ev="sing">Ca sĩ đường phố</button><button data-ev="boypho">Boy phố</button><button data-ev="hot">Buốt não</button><button data-ev="raid">Trật tự tới</button><button data-ev="rain">Trời mưa</button></details>
+<details><summary>Thực đơn và quà</summary><div id="menu"></div></details><details><summary>Cài đặt quán</summary><button id="new">Phiên mới · Xóa điểm</button><div id="set"></div></details><details><summary>Nhật ký</summary><div id="log"></div></details></div>
+<script>window.MOBILE={}</script><script src="qua.js?v=3012"></script><script src="common.js?v=3012"></script><script src="sprites.js?v=3012"></script><script src="loi.js?v=3012"></script><script src="ve.js?v=3012"></script><script src="lao-mp3.js?v=3012"></script><script src="tieng.js?v=3012"></script><script src="vui.js?v=3012"></script><script src="ten.js?v=3012"></script><script src="gach.js?v=3012"></script><script src="quan.js?v=3012"></script><script src="m.js?v=3012"></script></body></html>
